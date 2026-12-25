@@ -1,10 +1,8 @@
-<h1><img src="frontend/logo.svg" alt="" height="36"> Medora</h1>
+# Medora
 
 **Pharmacy inventory and stock management system**
 
 Medora is a web application that helps a pharmacy know what is on the shelf, what is about to expire and what to order next. It tracks every medicine by batch, records each stock movement, and gives each member of staff the screens their role needs, in English and Arabic.
-
-![Manager dashboard](docs/images/dashboard.png)
 
 ## Features
 
@@ -17,10 +15,6 @@ Medora is a web application that helps a pharmacy know what is on the shelf, wha
 - **Reports:** stock, low stock, expiry and movements
 - **Three roles:** Admin, Pharmacist / Manager and Pharmacy Staff, each with its own dashboard
 - **English and Arabic**, including right-to-left layout, on desktop, tablet and phone
-
-| Medicine inventory | Alternatives finder |
-| --- | --- |
-| ![Medicine inventory](docs/images/inventory.png) | ![Alternatives finder](docs/images/alternatives.png) |
 
 ## Built with
 

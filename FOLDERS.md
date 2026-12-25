@@ -88,7 +88,6 @@ The collections and their fields are listed in [docs/design.md](docs/design.md).
 | --- | --- |
 | `design.md` | Security, database collections, decisions, differences from the mockups |
 | `deployment.md` | How to put Medora online |
-| `images/` | Screenshots for the README |
 | `requirements.md` | FR-01 to FR-34: where each one is and which test covers it |
 
 ## Files that must stay at the top level
