@@ -3,6 +3,9 @@ import { get } from './api.js';
 import { dateText, errorText, t } from './i18n.js';
 import { check } from '/shared/validate.js';
 
+/** Address path in front of every page, empty unless the app is not at the top of its site (the demo). */
+export const BASE = document.querySelector('meta[name="medora-base"]')?.content ?? '';
+
 /** Builds an element. Text always becomes a text node, so data can never turn into markup. */
 export function h(tag, props, ...children) {
   const el = document.createElement(tag);
@@ -12,6 +15,7 @@ export function h(tag, props, ...children) {
     else if (k === 'class') el.className = v;
     else if (k === 'style') Object.assign(el.style, v);
     else if (k === 'value') el.value = v;
+    else if ((k === 'href' || k === 'src') && v.startsWith('/')) el.setAttribute(k, BASE + v);
     else el.setAttribute(k, v === true ? '' : v);
   }
   el.append(...children.flat(3).filter((c) => c !== null && c !== undefined && c !== false));

@@ -1,7 +1,7 @@
 import { get, post, whenSignedOut } from './api.js';
 import { icon } from './icons.js';
 import { errorText, language, setLanguage, t } from './i18n.js';
-import { button, h, searchBox, toastError } from './ui.js';
+import { BASE, button, h, searchBox, toastError } from './ui.js';
 import { can, ROLE_NAMES } from '/shared/permissions.js';
 import * as auth from './pages/auth.js';
 import * as dashboards from './pages/dashboards.js';
@@ -60,8 +60,9 @@ let version = null;
 let wanted = null;
 let loading = 0; // page loads started by the user
 
+const currentPath = () => location.pathname.slice(BASE.length) || '/';
 export function go(path, { replace = false } = {}) {
-  history[replace ? 'replaceState' : 'pushState'](null, '', path);
+  history[replace ? 'replaceState' : 'pushState'](null, '', BASE + path);
   return render();
 }
 
@@ -120,7 +121,7 @@ const message = (title, text) => h('section', { class: 'card message' }, icon('a
 
 export async function render({ quiet = false } = {}) {
   const mine = ++turn;
-  const path = location.pathname;
+  const path = currentPath();
   if (!user) {
     shell = null;
     document.title = `${t('Sign in')} | Medora`;
@@ -190,10 +191,10 @@ async function signOut() {
 whenSignedOut((error) => {
   if (!user) return;
   user = null;
-  wanted = error.code === 'ACCOUNT_DISABLED' ? null : location.pathname + location.search;
+  wanted = error.code === 'ACCOUNT_DISABLED' ? null : currentPath() + location.search;
   document.querySelectorAll('dialog').forEach((d) => d.close());
   toastError(error);
-  history.replaceState(null, '', '/login');
+  history.replaceState(null, '', `${BASE}/login`);
   render();
 });
 
@@ -202,13 +203,13 @@ document.addEventListener('click', (e) => {
   const a = e.target.closest('a[href^="/"]');
   if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || a.target || a.hasAttribute('download')) return;
   e.preventDefault();
-  go(a.getAttribute('href'));
+  go(a.getAttribute('href').slice(BASE.length));
 });
 window.addEventListener('popstate', () => render());
 
 setLanguage(language());
 try { user = await get('/auth/me'); } catch (e) {
-  if (location.pathname !== '/' && location.pathname !== '/login') wanted = location.pathname + location.search;
+  if (!['/', '/login'].includes(currentPath())) wanted = currentPath() + location.search;
   if (e.status !== 401 && e.code !== 'ACCOUNT_DISABLED') toastError(e);
 }
 render();

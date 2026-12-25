@@ -33,6 +33,7 @@
     "seed": "node --env-file=.env.emulator scripts/seed.js",
     "test": "firebase emulators:exec --project demo-medora \"npm run test:all\"",
     "test:all": "node --test --test-timeout=100000 --test-reporter=spec \"tests/automated/*.test.js\"",
-    "performance": "node tests/checks/performance.js"
+    "performance": "node tests/checks/performance.js",
+    "build:demo": "node scripts/build-demo.js"
   }
 }

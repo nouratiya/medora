@@ -4,6 +4,12 @@
 
 Medora is a web application that helps a pharmacy know what is on the shelf, what is about to expire and what to order next. It tracks every medicine by batch, records each stock movement, and gives each member of staff the screens their role needs, in English and Arabic.
 
+## Live demo
+
+**[Open Medora](https://nouratiya.github.io/medora/)** and choose Admin, Manager or Staff at the top of the page. No account is needed.
+
+The demo runs entirely in your browser with sample data. It uses the same stock rules and permission checks as the full system, but your changes are saved only in your browser and are not shared with other people. The full system keeps its data in Cloud Firestore.
+
 ## Features
 
 - **Medicine inventory:** search and filter by name, ingredient, category, stock and expiry status
@@ -53,6 +59,7 @@ Open http://localhost:8080. The sample accounts are in `scripts/dev-accounts.jso
 | `npm run emulators` | Only the emulators, for the commands below |
 | `npm run seed` | Resets the emulators to the sample data |
 | `npm run dev` | Runs the app against running emulators and restarts on changes |
+| `npm run build:demo` | Builds the live demo into `dist-demo/`; GitHub does this after every change |
 | `npm run performance` | Measures speed with 5,000 medicines (emulators must be running) |
 
 ## Documentation

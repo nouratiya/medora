@@ -1,0 +1,8 @@
+.demo-bar { position: sticky; top: 0; z-index: 40; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px; padding: 8px 16px; background: var(--ink); color: #fff; font-size: 13px; }
+.demo-bar button { padding: 4px 12px; border-radius: 99px; background: #fff; color: var(--ink); font-weight: 600; }
+.demo-bar button.reset { background: none; color: #fff; text-decoration: underline; padding-inline: 4px; }
+.demo-bar button:focus-visible { outline-color: #fff; }
+.shell, .login { min-height: calc(100vh - var(--demo-bar, 0px)); }
+.login { position: relative; }
+.topbar { top: var(--demo-bar, 0px); }
+@media (min-width: 1101px) { .sidebar { top: var(--demo-bar, 0px); height: calc(100vh - var(--demo-bar, 0px)); } }

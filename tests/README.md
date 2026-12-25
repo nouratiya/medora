@@ -15,9 +15,9 @@ Run these in the main folder of the project:
 
 # Results
 
-Run on 23 December 2026 on a Windows 11 computer with the Firebase emulators, Node.js 26 and Chrome.
+Tests run on 25 December 2026, speed and screens on 23 December 2026, on a Windows 11 computer with the Firebase emulators, Node.js 26 and Chrome.
 
-## Automated tests: 49 of 49 passed (`npm test`)
+## Automated tests: 56 of 56 passed (`npm test`)
 
 | File | Tests | Covers |
 | --- | --- | --- |
@@ -26,6 +26,7 @@ Run on 23 December 2026 on a Windows 11 computer with the Firebase emulators, No
 | `firestore-rules.test.js` | 6 | Direct database access is refused |
 | `inventory.test.js` | 14 | Movements, limits, 20 simultaneous requests, double submits, alerts, history |
 | `login-limit.test.js` | 1 | Password guessing is stopped |
+| `demo.test.js` | 7 | The live demo without a server: roles, stock rules, saved changes, reset, accounts, screen sizes |
 | `ui.test.js` | 8 | Real screens in Chrome for all roles, Arabic, phone width, export, print button |
 
 ## Speed with 5,000 medicines, 10,000 batches and 10,000 movements (`npm run performance`)

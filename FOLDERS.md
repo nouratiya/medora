@@ -6,6 +6,7 @@ medora/
 ├── backend/      the server: login, permissions, stock, reports
 ├── shared/       rules used by both the frontend and the backend
 ├── database/     Firestore security rules and indexes
+├── demo/         runs the app in the browser for the live demo
 ├── scripts/      sample data and first Admin
 ├── tests/        all tests, with their own guide
 ├── docs/         design decisions and requirements
@@ -76,7 +77,21 @@ The collections and their fields are listed in [docs/design.md](docs/design.md).
 | `demo.js` | Runs the app with sample data (`npm run demo`) |
 | `seed.js` | The sample data |
 | `dev-accounts.json` | Sample logins, for the local emulators only |
+| `build-demo.js` | Builds the live demo |
 | `create-admin.js` | Creates the first Admin in a real Firebase project |
+
+## demo/
+
+The live demo has no server. These files stand in for Firebase and Express inside the browser, so the real code in `backend/` can run there. The full system does not use them.
+
+| File | Content |
+| --- | --- |
+| `boot.js` | Starts the demo and draws the bar at the top |
+| `firebase.js` | Keeps data and accounts in the browser |
+| `express.js`, `middleware.js`, `node.js` | Stand-ins for the server libraries |
+| `demo.css` | Style of the bar |
+
+`.github/workflows/demo.yml` publishes the demo after every change.
 
 ## tests/
 
