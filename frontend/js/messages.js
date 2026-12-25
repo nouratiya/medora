@@ -1,0 +1,23 @@
+// One clear sentence for every code the API or the form checks can return.
+export const MESSAGES = {
+  required: 'This field is required.', invalid: 'This value is not valid.', unknownField: 'This value is not valid.',
+  tooLong: 'Use {max} characters or fewer.', tooShort: 'Use at least {min} characters.',
+  wholeNumber: 'Enter a whole number.', negative: 'This cannot be negative.', positive: 'The quantity must be at least 1.',
+  min: 'The lowest value is {min}.', max: 'The highest value is {max}.',
+  invalidPrice: 'Enter a valid price, e.g. 2.10.', twoDecimals: 'Use two decimals at most.',
+  invalidDate: 'Enter a valid date as DD / MM / YYYY.', futureDate: 'The expiry date must be in the future.', notFuture: 'The date cannot be in the future.',
+  invalidCode: 'Use letters, numbers and - . / _ only.', invalidPhone: 'Enter a valid phone number.', invalidEmail: 'Enter a valid email address.',
+  invalidUsername: 'Use 3 to 50 small letters, numbers, dots or dashes.', weakPassword: 'Use at least 8 characters with a letter and a number.',
+  BAD_CREDENTIALS: 'Incorrect username or password.', ACCOUNT_DISABLED: 'This account is disabled. Ask your Admin.',
+  TOO_MANY_ATTEMPTS: 'Too many attempts. Wait a few minutes and try again.', NOT_SIGNED_IN: 'Please sign in.', SESSION_EXPIRED: 'Your session has expired. Please sign in again.',
+  FORBIDDEN: 'You are not allowed to do this.', NOT_FOUND: 'This item was not found.', INVALID_INPUT: 'Some values are not valid. Check the form and try again.',
+  SERVER_ERROR: 'The operation failed and nothing was saved. Please try again.', NETWORK: 'No connection to the server. Check your internet and try again.', CONFLICT: 'This was already saved by someone else.',
+  MEDICINE_NOT_FOUND: 'Medicine not found.', MEDICINE_INACTIVE: 'This medicine is deactivated.', CODE_EXISTS: 'This medicine code already exists.',
+  BATCH_NOT_FOUND: 'Batch not found.', BATCH_EXPIRY_MISMATCH: 'This batch is already saved with the expiry date {date}. Check the box.',
+  EXPIRED_BATCH_BLOCKED: 'An expired batch cannot be dispensed or sold.', NOT_ENOUGH_STOCK: 'Only {available} available in this batch.',
+  FEFO_REASON_REQUIRED: 'Write why you are not using the batch that expires first.',
+  SUPPLIER_NOT_FOUND: 'Supplier not found.', SUPPLIER_EXISTS: 'This supplier already exists.', SUPPLIER_LINKED: 'This supplier is linked to medicines, so it cannot be deleted.', SUPPLIER_HAS_HISTORY: 'This supplier appears in the stock history, so it cannot be deleted.',
+  CATEGORY_NOT_FOUND: 'Category not found.', CATEGORY_EXISTS: 'This category already exists.', CATEGORY_IN_USE: 'A medicine uses this category, so it cannot be deleted.',
+  USER_NOT_FOUND: 'User not found.', USERNAME_EXISTS: 'This username is already taken.', USER_HAS_HISTORY: 'This user appears in the records, so the account cannot be deleted. Disable it instead.',
+  OWN_ACCOUNT: 'You cannot disable or delete your own account.', OWN_ROLE: 'You cannot change your own role.', LAST_ADMIN: 'There must be at least one active Admin.',
+};

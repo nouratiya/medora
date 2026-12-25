@@ -1,0 +1,9 @@
+{
+  "note": "Development accounts for the Firebase emulators only. scripts/seed.js refuses to run against a real project.",
+  "accounts": [
+    { "username": "layla.h", "fullName": "Layla Haddad", "roleId": "ADMIN", "password": "medora-admin-1" },
+    { "username": "sami.n", "fullName": "Sami Nasser", "roleId": "MANAGER", "password": "medora-manager-1" },
+    { "username": "rana.k", "fullName": "Rana Khalil", "roleId": "STAFF", "password": "medora-staff-1" },
+    { "username": "yazan.m", "fullName": "Yazan Mansour", "roleId": "STAFF", "password": "medora-staff-2", "disabled": true }
+  ]
+}

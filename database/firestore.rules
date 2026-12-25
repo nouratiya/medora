@@ -1,0 +1,68 @@
+rules_version = '2';
+// Default deny. Role and status come from users/{uid}, which no client can write.
+//
+// Every write goes through the Medora server, because rules cannot guarantee unique codes or that a
+// batch and its movement change together. Rules also do not apply to the server's Admin SDK, so the
+// server repeats the same role checks (shared/permissions.js).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function profile() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    function active() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && profile().isActive == true;
+    }
+    function role(allowed) {
+      return active() && profile().roleId in allowed;
+    }
+    // Stops a client from reading a whole collection in one request.
+    function page() {
+      return request.query.limit != null && request.query.limit <= 100;
+    }
+
+    match /users/{uid} {
+      allow get: if role(['ADMIN']) || (active() && request.auth.uid == uid);
+      allow list: if role(['ADMIN']) && page();
+      allow write: if false;
+    }
+    match /roles/{id} {
+      allow get: if active();
+      allow list: if active() && page();
+      allow write: if false;
+    }
+    match /categories/{id} {
+      allow get: if active();
+      allow list: if active() && page();
+      allow write: if false;
+    }
+    match /medicines/{id} {
+      allow get: if active();
+      allow list: if active() && page();
+      allow write: if false;
+    }
+    match /batches/{id} {
+      allow get: if active();
+      allow list: if active() && page();
+      allow write: if false;
+    }
+    match /stock_movements/{id} {
+      allow get: if active();
+      allow list: if active() && page();
+      allow write: if false;
+    }
+    match /suppliers/{id} {
+      allow get: if role(['ADMIN', 'MANAGER']);
+      allow list: if role(['ADMIN', 'MANAGER']) && page();
+      allow write: if false;
+    }
+    match /settings/{id} {
+      allow get: if active();
+      allow list, write: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
